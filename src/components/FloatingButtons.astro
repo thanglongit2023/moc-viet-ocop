@@ -1,0 +1,64 @@
+---
+interface Props {
+  phone?: string;
+  zaloUrl?: string;
+}
+
+const { 
+  phone = "0987654321", 
+  zaloUrl = "https://zalo.me/0987654321" 
+} = Astro.props;
+---
+
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-4 pointer-events-auto">
+  <!-- Zalo Button -->
+  <a
+    href={zaloUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat qua Zalo"
+    class="zalo-btn group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#0068ff] text-white shadow-lg transition-transform duration-300 hover:scale-110 active:scale-95"
+  >
+    <!-- Ripple Animation -->
+    <span class="absolute inset-0 animate-ping rounded-full bg-[#0068ff]/40 opacity-75"></span>
+    
+    <!-- Zalo Custom SVG Icon -->
+    <svg class="relative z-10 h-8 w-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C6.48 2 2 6.02 2 11c0 2.21.91 4.22 2.42 5.75L3.35 21c-.13.43.27.81.69.66l4.28-1.54C9.48 20.61 10.72 21 12 21c5.52 0 10-4.02 10-9S17.52 2 12 2zm3.84 12.83h-3.48v-2.02h3.48v2.02zm0-2.84h-3.48V9.97h3.48v2.02z"/>
+    </svg>
+    
+    <!-- Tooltip -->
+    <span class="absolute right-16 top-1/2 -translate-y-1/2 scale-0 rounded-lg bg-nature-800 px-3 py-1.5 text-xs font-medium text-white shadow-md transition-all duration-200 group-hover:scale-100 whitespace-nowrap">
+      Chat Zalo ngay
+    </span>
+  </a>
+
+  <!-- Phone Button -->
+  <a
+    href={`tel:${phone}`}
+    aria-label="Gọi điện thoại tư vấn"
+    class="phone-btn group relative flex h-14 w-14 items-center justify-center rounded-full bg-nature-600 text-white shadow-lg transition-transform duration-300 hover:scale-110 active:scale-95"
+  >
+    <!-- Ripple Animation -->
+    <span class="absolute inset-0 animate-ping rounded-full bg-nature-600/40 opacity-75"></span>
+    
+    <!-- Phone SVG Icon -->
+    <svg class="relative z-10 h-7 w-7 fill-none stroke-current stroke-2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </svg>
+    
+    <!-- Tooltip -->
+    <span class="absolute right-16 top-1/2 -translate-y-1/2 scale-0 rounded-lg bg-nature-800 px-3 py-1.5 text-xs font-medium text-white shadow-md transition-all duration-200 group-hover:scale-100 whitespace-nowrap">
+      Gọi điện: {phone}
+    </span>
+  </a>
+</div>
+
+<style>
+  /* Chỉ hiển thị tooltip trên thiết bị có thể hover */
+  @media (hover: hover) {
+    .zalo-btn:hover, .phone-btn:hover {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+    }
+  }
+</style>
