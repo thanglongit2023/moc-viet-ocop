@@ -24,6 +24,14 @@ const dropdownProducts = products.map(p => ({
   price: p.data.price,
   unit: p.data.unit,
 }));
+
+// Helper to resolve asset paths for GitHub Pages subpath compatibility
+const resolveAsset = (path: string) => {
+  if (!path) return '';
+  const base = import.meta.env.BASE_URL;
+  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+  return `${base}${cleanPath}`;
+};
 ---
 
 <Layout title="Mộc Việt Food - Ăn Ngon, Sống Khỏe | Đặc Sản Sấy & Mật Ong An Giang">
@@ -200,7 +208,7 @@ const dropdownProducts = products.map(p => ({
               </span>
               {product.data.image ? (
                 <img 
-                  src={product.data.image} 
+                  src={resolveAsset(product.data.image)} 
                   alt={product.data.name} 
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" 
                 />
@@ -280,7 +288,7 @@ const dropdownProducts = products.map(p => ({
         <div class="md:col-span-5 bg-nature-100/50 p-6 flex flex-col justify-between border-b md:border-b-0 md:border-r border-nature-100">
           <div class="rounded-2xl overflow-hidden shadow-md aspect-square w-full bg-white">
             {product.data.image && (
-              <img src={product.data.image} alt={product.data.name} class="h-full w-full object-cover" />
+              <img src={resolveAsset(product.data.image)} alt={product.data.name} class="h-full w-full object-cover" />
             )}
           </div>
           <div class="mt-6 space-y-3">
