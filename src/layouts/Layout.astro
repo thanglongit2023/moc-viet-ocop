@@ -11,6 +11,8 @@ const {
   title, 
   description = "Mộc Việt Food - Ăn ngon, sống khỏe. Chuyên cung cấp tắc sấy dẻo, vỏ bưởi sấy dẻo, tinh bột nghệ đỏ và mật ong nguyên chất." 
 } = Astro.props;
+
+const cleanBase = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 
 <!DOCTYPE html>
@@ -18,7 +20,7 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={`${cleanBase}favicon.svg`} />
     <meta name="generator" content={Astro.generator} />
     
     <!-- Primary Meta Tags -->
@@ -30,7 +32,7 @@ const {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${import.meta.env.BASE_URL}images/og-image.jpg`} />
+    <meta property="og:image" content={`${cleanBase}images/og-image.jpg`} />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,9 +45,9 @@ const {
     <header class="sticky top-0 z-40 w-full border-b border-nature-100 bg-nature-50/80 backdrop-blur-md">
       <div class="mx-auto flex max-w-7xl h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         <!-- Logo -->
-        <a href={import.meta.env.BASE_URL} class="flex items-center gap-3 group">
+        <a href={cleanBase} class="flex items-center gap-3 group">
           <img 
-            src={`${import.meta.env.BASE_URL}images/logo.png`} 
+            src={`${cleanBase}images/logo.png`} 
             alt="Mộc Việt Food Logo" 
             width="44" 
             height="44" 
