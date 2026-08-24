@@ -31,22 +31,75 @@ function doPost(e) {
     // 2. Mở bảng tính hiện tại
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
     
+    var orderDate = new Date();
+    
     // 3. Ghi dữ liệu vào hàng mới (phù hợp với các cột A, B, C, D, E đã thiết lập)
     sheet.appendRow([
-      new Date(),    // Thời gian đặt hàng
+      orderDate,      // Thời gian đặt hàng
       data.name,     // Họ tên khách hàng
       "'" + data.phone, // Số điện thoại (thêm dấu nháy để tránh mất số 0 đầu)
       data.address,  // Địa chỉ giao hàng
       data.product   // Tên sản phẩm đặt mua
     ]);
     
-    // 4. Phản hồi kết quả thành công dưới dạng JSON
+    // 4. Gửi email thông báo tự động cho chủ cửa hàng
+    // Mặc định gửi về email của bạn (email tạo script).
+    // Có thể đổi thành email nhận cụ thể, ví dụ: var recipientEmail = "chu-cua-hang@gmail.com";
+    var recipientEmail = Session.getActiveUser().getEmail(); 
+    var subject = "[Mộc Việt OCOP] Đơn hàng mới từ " + data.name;
+    
+    // Định dạng nội dung email bằng giao diện HTML chuyên nghiệp
+    var htmlBody = 
+      "<div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #ebdbbe; border-radius: 12px; overflow: hidden;'>" +
+        "<div style='background-color: #38602b; color: white; padding: 20px; text-align: center;'>" +
+          "<h2 style='margin: 0; font-size: 20px;'>MỘC VIỆT FOOD - ĐƠN HÀNG MỚI</h2>" +
+        "</div>" +
+        "<div style='padding: 24px; background-color: #fdfaf3; color: #1b1612;'>" +
+          "<p style='font-size: 15px; margin-top: 0;'>Chào bạn, hệ thống vừa ghi nhận một đơn hàng mới từ website với chi tiết như sau:</p>" +
+          "<table style='width: 100%; border-collapse: collapse; margin-top: 15px;'>" +
+            "<tr>" +
+              "<td style='padding: 10px; border-bottom: 1px solid #ebdbbe; font-weight: bold; width: 35%;'>Khách hàng:</td>" +
+              "<td style='padding: 10px; border-bottom: 1px solid #ebdbbe;'>" + data.name + "</td>" +
+            "</tr>" +
+            "<tr>" +
+              "<td style='padding: 10px; border-bottom: 1px solid #ebdbbe; font-weight: bold;'>Số điện thoại:</td>" +
+              "<td style='padding: 10px; border-bottom: 1px solid #ebdbbe;'><a href='tel:" + data.phone + "' style='color: #bc6c25; font-weight: bold; text-decoration: none;'>" + data.phone + "</a></td>" +
+            "</tr>" +
+            "<tr>" +
+              "<td style='padding: 10px; border-bottom: 1px solid #ebdbbe; font-weight: bold;'>Địa chỉ nhận:</td>" +
+              "<td style='padding: 10px; border-bottom: 1px solid #ebdbbe;'>" + data.address + "</td>" +
+            "</tr>" +
+            "<tr>" +
+              "<td style='padding: 10px; border-bottom: 1px solid #ebdbbe; font-weight: bold;'>Sản phẩm đặt:</td>" +
+              "<td style='padding: 10px; border-bottom: 1px solid #ebdbbe; color: #38602b; font-weight: bold;'>" + data.product + "</td>" +
+            "</tr>" +
+            "<tr>" +
+              "<td style='padding: 10px; font-weight: bold;'>Thời gian đặt:</td>" +
+              "<td style='padding: 10px;'>" + Utilities.formatDate(orderDate, Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm:ss") + "</td>" +
+            "</tr>" +
+          "</table>" +
+          "<div style='margin-top: 25px; text-align: center;'>" +
+            "<a href='https://sheets.google.com' style='background-color: #dda15e; color: #1b1612; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; display: inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.05);'>Mở Google Sheet Quản Lý</a>" +
+          "</div>" +
+        "</div>" +
+        "<div style='background-color: #1b1612; color: #ebdbbe; padding: 12px; text-align: center; font-size: 11px;'>" +
+          "Hệ thống thông báo đơn hàng tự động Mộc Việt Food" +
+        "</div>" +
+      "</div>";
+    
+    MailApp.sendEmail({
+      to: recipientEmail,
+      subject: subject,
+      htmlBody: htmlBody
+    });
+    
+    // 5. Phản hồi kết quả thành công dưới dạng JSON
     return ContentService.createTextOutput(JSON.stringify({ 
       status: "success", 
-      message: "Đơn hàng đã được lưu thành công!" 
+      message: "Đơn hàng đã được lưu và gửi email thông báo thành công!" 
     }))
     .setMimeType(ContentService.MimeType.JSON)
-    .setHeader("Access-Control-Allow-Origin", "*"); // Cho phép CORS nếu cần
+    .setHeader("Access-Control-Allow-Origin", "*");
     
   } catch (error) {
     // Phản hồi lỗi nếu có vấn đề xảy ra
