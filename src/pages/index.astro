@@ -329,6 +329,349 @@ const resolveAsset = (path: string) => {
     </dialog>
   ))}
 
+  <!-- Vùng trồng & Nhà xưởng Section -->
+  <section id="farm" class="py-16 lg:py-24 bg-gradient-to-b from-nature-50 to-nature-100/50 border-t border-b border-nature-100/40">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold tracking-widest text-wood-500 uppercase">Nguyên liệu & Quy trình sạch</span>
+        <h2 class="text-3xl font-extrabold text-nature-800 sm:text-4xl font-serif mt-2">Vùng trồng & Nhà xưởng thực tế</h2>
+        <p class="text-base text-nature-300 mt-3">Chúng tôi kiểm soát nghiêm ngặt từ nguồn nguyên liệu sạch tự nhiên đến quy trình chế biến khép kín, hợp vệ sinh.</p>
+        <div class="h-1 w-20 bg-nature-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        <!-- Vùng trồng Card -->
+        <div class="glass-card rounded-3xl overflow-hidden shadow-lg border border-white flex flex-col hover-scale">
+          <div class="relative aspect-video w-full overflow-hidden bg-nature-100">
+            <img 
+              src={resolveAsset('images/vung-trong-moc-viet.png')} 
+              alt="Vùng trồng nguyên liệu Mộc Việt" 
+              class="h-full w-full object-cover transition-transform duration-500 hover:scale-105" 
+            />
+          </div>
+          <div class="p-8 flex-grow">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="inline-flex items-center rounded-full bg-nature-100/80 px-3 py-1 text-xs font-semibold text-nature-700">
+                An Giang, Việt Nam
+              </span>
+              <span class="inline-flex items-center rounded-full bg-nature-100/80 px-3 py-1 text-xs font-semibold text-nature-700">
+                Farm Tiêu Chuẩn
+              </span>
+            </div>
+            <h3 class="text-2xl font-bold font-serif text-nature-800 mb-3">Vùng trồng thảo dược & nông sản sạch</h3>
+            <p class="text-sm text-nature-300 leading-relaxed">
+              Vùng trồng nguyên liệu của Mộc Việt được canh tác hữu cơ theo tiêu chuẩn nghiêm ngặt tại vùng đất Thất Sơn (An Giang) màu mỡ. Đảm bảo nguồn thảo dược, bưởi, tắc, nghệ phát triển tự nhiên, giữ trọn hàm lượng dược chất và hương vị tinh túy nhất.
+            </p>
+          </div>
+        </div>
+
+        <!-- Nhà xưởng Card -->
+        <div class="glass-card rounded-3xl overflow-hidden shadow-lg border border-white flex flex-col hover-scale">
+          <div class="relative aspect-video w-full overflow-hidden bg-nature-100">
+            <img 
+              src={resolveAsset('images/nha-xuong-moc-viet.png')} 
+              alt="Nhà xưởng đóng gói Mộc Việt" 
+              class="h-full w-full object-cover transition-transform duration-500 hover:scale-105" 
+            />
+          </div>
+          <div class="p-8 flex-grow">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="inline-flex items-center rounded-full bg-nature-100/80 px-3 py-1 text-xs font-semibold text-nature-700">
+                Cơ sở Mộc Việt
+              </span>
+              <span class="inline-flex items-center rounded-full bg-nature-100/80 px-3 py-1 text-xs font-semibold text-nature-700">
+                Nhà Xưởng Vệ Sinh
+              </span>
+            </div>
+            <h3 class="text-2xl font-bold font-serif text-nature-800 mb-3">Quy trình đóng gói hợp vệ sinh</h3>
+            <p class="text-sm text-nature-300 leading-relaxed">
+              Nhà xưởng chế biến và đóng gói của Mộc Việt đạt tiêu chuẩn vệ sinh an toàn thực phẩm. Môi trường chế biến khép kín vô trùng, trang thiết bị inox hiện đại, nhân viên tuân thủ nghiêm ngặt bảo hộ lao động vệ sinh nhằm giữ nguyên chất lượng sản phẩm tốt nhất trước khi trao tay khách hàng.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chứng nhận chất lượng Section -->
+  <section id="certificates" class="py-16 lg:py-24 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold tracking-widest text-nature-500 uppercase">Cam kết chất lượng</span>
+        <h2 class="text-3xl font-extrabold text-nature-800 sm:text-4xl font-serif mt-2">Chứng nhận sản phẩm & An toàn thực phẩm</h2>
+        <p class="text-base text-nature-300 mt-3">Các sản phẩm của Mộc Việt Food tự hào đạt tiêu chuẩn OCOP và được chứng nhận an toàn, đủ điều kiện lưu hành toàn quốc.</p>
+        <div class="h-1 w-20 bg-nature-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-4xl mx-auto">
+        <!-- OCOP Certificate Card -->
+        <div class="glass-card rounded-3xl p-6 shadow-md border border-nature-100 flex flex-col items-center hover-scale text-center">
+          <button 
+            type="button"
+            class="relative w-full aspect-[1/1] sm:aspect-[4/5] rounded-2xl overflow-hidden bg-nature-50 border border-nature-100 shadow-inner group cursor-pointer"
+            onclick="document.getElementById('modal-cert-ocop').showModal()"
+            aria-label="Phóng to chứng nhận OCOP"
+          >
+            <img 
+              src={resolveAsset('images/chung-nhan-ocop.png')} 
+              alt="Chứng nhận OCOP 3 sao Mộc Việt" 
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-102"
+            />
+            <div class="absolute inset-0 bg-nature-800/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span class="bg-white/95 backdrop-blur-sm text-nature-800 text-xs font-semibold px-4 py-2 rounded-full shadow-md flex items-center gap-1.5">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Xem phóng to
+              </span>
+            </div>
+          </button>
+          <h3 class="text-xl font-bold font-serif text-nature-800 mt-6">Chứng nhận OCOP 3 Sao</h3>
+          <p class="text-sm text-nature-300 mt-2">Sản phẩm tiêu biểu đạt chứng nhận OCOP 3 Sao cấp tỉnh, khẳng định chất lượng đặc sản địa phương.</p>
+        </div>
+
+        <!-- ATVSTP Certificate Card -->
+        <div class="glass-card rounded-3xl p-6 shadow-md border border-nature-100 flex flex-col items-center hover-scale text-center">
+          <button 
+            type="button"
+            class="relative w-full aspect-[1/1] sm:aspect-[4/5] rounded-2xl overflow-hidden bg-nature-50 border border-nature-100 shadow-inner group cursor-pointer"
+            onclick="document.getElementById('modal-cert-atvstp').showModal()"
+            aria-label="Phóng to chứng nhận ATVSTP"
+          >
+            <img 
+              src={resolveAsset('images/chung-nhan-atvstp.png')} 
+              alt="Chứng nhận Vệ sinh An toàn Thực phẩm Mộc Việt" 
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-102"
+            />
+            <div class="absolute inset-0 bg-nature-800/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span class="bg-white/95 backdrop-blur-sm text-nature-800 text-xs font-semibold px-4 py-2 rounded-full shadow-md flex items-center gap-1.5">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Xem phóng to
+              </span>
+            </div>
+          </button>
+          <h3 class="text-xl font-bold font-serif text-nature-800 mt-6">An Toàn Vệ Sinh Thực Phẩm</h3>
+          <p class="text-sm text-nature-300 mt-2">Cơ sở sản xuất được kiểm nghiệm và cấp giấy chứng nhận đạt chuẩn vệ sinh an toàn thực phẩm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modals for Certificates Lightbox -->
+  <dialog 
+    id="modal-cert-ocop" 
+    class="rounded-3xl p-0 w-11/12 max-w-2xl glass-card border border-white/60 shadow-2xl focus:outline-none overflow-hidden"
+  >
+    <div class="p-6 flex flex-col items-center">
+      <div class="w-full max-h-[70vh] overflow-y-auto rounded-2xl bg-white flex justify-center">
+        <img src={resolveAsset('images/chung-nhan-ocop.png')} alt="Chứng nhận OCOP 3 sao Mộc Việt" class="max-w-full h-auto object-contain" />
+      </div>
+      <div class="mt-6 w-full flex items-center justify-between">
+        <span class="font-serif font-bold text-nature-800 text-sm sm:text-base">Chứng nhận sản phẩm OCOP - Mộc Việt Food</span>
+        <button 
+          type="button" 
+          onclick="document.getElementById('modal-cert-ocop').close()"
+          class="rounded-xl border border-nature-200 bg-white hover:bg-nature-50 px-5 py-2.5 text-sm font-semibold text-nature-600 hover:text-nature-700 shadow-sm transition-all cursor-pointer min-h-[44px]"
+        >
+          Đóng lại
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog 
+    id="modal-cert-atvstp" 
+    class="rounded-3xl p-0 w-11/12 max-w-2xl glass-card border border-white/60 shadow-2xl focus:outline-none overflow-hidden"
+  >
+    <div class="p-6 flex flex-col items-center">
+      <div class="w-full max-h-[70vh] overflow-y-auto rounded-2xl bg-white flex justify-center">
+        <img src={resolveAsset('images/chung-nhan-atvstp.png')} alt="Chứng nhận Vệ sinh An toàn Thực phẩm Mộc Việt" class="max-w-full h-auto object-contain" />
+      </div>
+      <div class="mt-6 w-full flex items-center justify-between">
+        <span class="font-serif font-bold text-nature-800 text-sm sm:text-base">Giấy chứng nhận ATVSTP - Mộc Việt Food</span>
+        <button 
+          type="button" 
+          onclick="document.getElementById('modal-cert-atvstp').close()"
+          class="rounded-xl border border-nature-200 bg-white hover:bg-nature-50 px-5 py-2.5 text-sm font-semibold text-nature-600 hover:text-nature-700 shadow-sm transition-all cursor-pointer min-h-[44px]"
+        >
+          Đóng lại
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Đánh giá khách hàng Section -->
+  <section id="testimonials" class="py-16 lg:py-24 bg-gradient-to-b from-nature-100/50 to-nature-100 border-t border-b border-nature-200/30">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold tracking-widest text-wood-500 uppercase">Khách hàng chia sẻ</span>
+        <h2 class="text-3xl font-extrabold text-nature-800 sm:text-4xl font-serif mt-2">Khách hàng nói gì về Mộc Việt?</h2>
+        <p class="text-base text-nature-300 mt-3">Sự hài lòng và sức khỏe của khách hàng là động lực lớn nhất để Mộc Việt hoàn thiện mỗi ngày.</p>
+        <div class="h-1 w-20 bg-nature-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Review 1 -->
+        <div class="glass-card rounded-2xl p-6 shadow-md hover-scale border border-white flex flex-col justify-between">
+          <div>
+            <!-- Stars -->
+            <div class="flex items-center gap-1 text-mint-500 mb-4 animate-pulse">
+              {[...Array(5)].map(() => (
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <p class="text-sm text-nature-800/95 leading-relaxed italic mb-6">
+              "Vỏ bưởi sấy dẻo ăn rất ngon, không hề bị đắng hay ngọt gắt như mấy loại mình mua ở siêu thị. Có vị the nhè nhẹ, ăn vặt vừa ngon lại vừa ấm cổ họng trong phòng máy lạnh."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-nature-200/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-nature-600 to-nature-700 text-white font-bold text-sm shadow">
+              TH
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-nature-800">Chị Thanh Hằng</h4>
+              <span class="text-[11px] text-nature-300 font-medium block">Khách hàng - An Giang</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="glass-card rounded-2xl p-6 shadow-md hover-scale border border-white flex flex-col justify-between">
+          <div>
+            <!-- Stars -->
+            <div class="flex items-center gap-1 text-mint-500 mb-4">
+              {[...Array(5)].map(() => (
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <p class="text-sm text-nature-800/95 leading-relaxed italic mb-6">
+              "Mật ong rất đặc, thơm mùi nhãn tự nhiên. Nhà mình dùng mật ong này pha nước ấm với chanh uống buổi sáng để bảo vệ dạ dày. Uống hết sẽ tiếp tục mua ủng hộ xưởng."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-nature-200/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-nature-600 to-nature-700 text-white font-bold text-sm shadow">
+              VM
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-nature-800">Anh Văn Minh</h4>
+              <span class="text-[11px] text-nature-300 font-medium block">Kỹ sư - TP. Hồ Chí Minh</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="glass-card rounded-2xl p-6 shadow-md hover-scale border border-white flex flex-col justify-between">
+          <div>
+            <!-- Stars -->
+            <div class="flex items-center gap-1 text-mint-500 mb-4">
+              {[...Array(5)].map(() => (
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <p class="text-sm text-nature-800/95 leading-relaxed italic mb-6">
+              "Tinh bột nghệ đỏ chất lượng khác hẳn các chỗ khác. Bột mịn, có màu đỏ cam đẹp mắt, khi pha uống không thấy đắng hay khó uống. Bệnh đau dạ dày của tôi cải thiện rõ rệt."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-nature-200/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-nature-600 to-nature-700 text-white font-bold text-sm shadow">
+              PH
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-nature-800">Cô Phương Hoa</h4>
+              <span class="text-[11px] text-nature-300 font-medium block">Giáo viên - Cần Thơ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="glass-card rounded-2xl p-6 shadow-md hover-scale border border-white flex flex-col justify-between">
+          <div>
+            <!-- Stars -->
+            <div class="flex items-center gap-1 text-mint-500 mb-4">
+              {[...Array(5)].map(() => (
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <p class="text-sm text-nature-800/95 leading-relaxed italic mb-6">
+              "Viên nghệ mật ong An Vị uống cực tiện lợi. Mình hay mang đi làm, trước bữa ăn trưa uống 3 viên. Hết hẳn chứng đầy bụng khó tiêu, da dẻ dạo này cũng hồng hào sáng lên nhiều."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-nature-200/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-nature-600 to-nature-700 text-white font-bold text-sm shadow">
+              KL
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-nature-800">Chị Khánh Linh</h4>
+              <span class="text-[11px] text-nature-300 font-medium block">Kinh doanh tự do - Hà Nội</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="glass-card rounded-2xl p-6 shadow-md hover-scale border border-white flex flex-col justify-between">
+          <div>
+            <!-- Stars -->
+            <div class="flex items-center gap-1 text-mint-500 mb-4">
+              {[...Array(5)].map(() => (
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <p class="text-sm text-nature-800/95 leading-relaxed italic mb-6">
+              "Tắc sấy dẻo ngon xuất sắc! Độ ngọt vừa phải, vẫn giữ được mùi thơm nồng đặc trưng của vỏ tắc. Mỗi lần ngậm một miếng thấy cổ họng dịu hẳn, giảm ho ấm ngực rất tốt."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-nature-200/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-nature-600 to-nature-700 text-white font-bold text-sm shadow">
+              HD
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-nature-800">Anh Hải Đăng</h4>
+              <span class="text-[11px] text-nature-300 font-medium block">Nhân viên văn phòng - Đồng Nai</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 6 -->
+        <div class="glass-card rounded-2xl p-6 shadow-md hover-scale border border-white flex flex-col justify-between">
+          <div>
+            <!-- Stars -->
+            <div class="flex items-center gap-1 text-mint-500 mb-4 animate-pulse">
+              {[...Array(5)].map(() => (
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <p class="text-sm text-nature-800/95 leading-relaxed italic mb-6">
+              "Ấn tượng nhất là cách đóng gói của Mộc Việt. Sử dụng túi giấy, lọ thủy tinh rất bảo vệ môi trường. Giao hàng cực nhanh, hàng nhận được thơm mới, nhân viên tư vấn nhiệt tình."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-nature-200/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-nature-600 to-nature-700 text-white font-bold text-sm shadow">
+              MA
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-nature-800">Chị Mai Anh</h4>
+              <span class="text-[11px] text-nature-300 font-medium block">Thiết kế đồ họa - Đà Nẵng</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Quick Order Section -->
   <section id="quick-order" class="bg-gradient-to-br from-nature-100 via-nature-100/50 to-nature-50 py-16 lg:py-24 border-t border-nature-200/30">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
