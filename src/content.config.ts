@@ -12,6 +12,7 @@ const productsCollection = defineCollection({
     image: z.string().optional(),
     featured: z.boolean().default(false),
     usp: z.array(z.string()).default([]),
+    story: z.string().optional(),
   }),
 });
 
